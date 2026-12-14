@@ -2,7 +2,7 @@
 <html lang="en">
 
 <head>
-    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hand-Controlled 3D Particles</title>
@@ -164,20 +164,57 @@
             }
         }
     </style>
-</head>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%20width%3D%2288%22%20height%3D%2288%22%20aria-hidden%3D%22true%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2217%22%20fill%3D%22%23040d15%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%2376fff4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%223.6%22%3E%3Cellipse%20cx%3D%2232%22%20cy%3D%2232%22%20rx%3D%2224%22%20ry%3D%2210%22%20transform%3D%22rotate(-38%2032%2032)%22%2F%3E%3Cellipse%20cx%3D%2232%22%20cy%3D%2232%22%20rx%3D%2224%22%20ry%3D%2210%22%20transform%3D%22rotate(38%2032%2032)%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%222%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"/>
+<style>
+#brand-intro{position:fixed;inset:0;z-index:2147483646;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:15px;background:radial-gradient(ellipse at 50% 38%,#76fff41c,transparent 51%),#040d15;color:#fff;font:500 14px/1.35 system-ui,sans-serif;transition:opacity .32s,visibility .32s;animation:brandTimeout .25s 15s forwards}
+#brand-intro svg{box-shadow:0 18px 50px #76fff418,0 0 0 1px #76fff455;border-radius:26%;animation:brandDrift 1.8s ease-in-out infinite alternate}
+#brand-intro strong{font:720 clamp(27px,6vw,38px) system-ui,sans-serif;letter-spacing:-.035em;margin-top:6px}
+#brand-intro span{color:#76fff4;font:500 11px/1.45 ui-monospace,monospace;letter-spacing:.13em;text-transform:uppercase}
+#brand-intro i{width:138px;height:3px;border-radius:10px;background:#76fff429;overflow:hidden;margin-top:12px}
+#brand-intro i:after{content:"";display:block;background:#76fff4;height:100%;width:44%;animation:brandSweep 1s ease-in-out infinite alternate}
+body:has(#canvas-container canvas) #brand-intro{opacity:0;visibility:hidden;pointer-events:none;animation:none}
+@keyframes brandTimeout{to{opacity:0;visibility:hidden}}
+@keyframes brandDrift{to{transform:translateY(-7px) rotate(25deg);box-shadow:0 12px 70px #76fff430,0 0 0 1px #76fff488}}
+@keyframes brandSweep{from{transform:translateX(-8%)}to{transform:translateX(138%)}}
+@keyframes panelArrival{from{opacity:.15;translate:0 9px}to{opacity:1;translate:0 0}}
+@media(prefers-reduced-motion:no-preference){
+:where(main,dialog[open],[role="dialog"],[role="status"]:not(#brand-intro),#ui-container,main>section,main>article,details[open]>:not(summary)){animation:panelArrival .34s cubic-bezier(.2,.75,.25,1)}
+:where(button,a[href],summary,input,textarea){transition:background-color .2s,color .2s,border-color .2s,box-shadow .2s,scale .17s}
+:where(button:enabled,a[href],summary):active{scale:.975}
+@media(hover:hover){:where(button:enabled,a[href]):hover{filter:brightness(1.09)}}
+}
+:where(button,a,input,textarea,summary):focus-visible{outline:3px solid #76fff4;outline-offset:3px;box-shadow:0 0 0 4px #040d15}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+<style>
+body{min-height:100dvh;background:radial-gradient(ellipse at 37% 39%,#083540,#030811 60%)}
+#canvas-container{touch-action:none;cursor:grab}#canvas-container:active{cursor:grabbing}
+#ui-container{background:#061319ce;border-color:#6df4fa30;border-radius:24px;max-height:calc(100dvh - 86px);overflow:auto}
+#ui-container h1{display:flex;align-items:center;gap:12px}
+#ui-container h1:before{content:"";width:34px;height:34px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%20width%3D%2288%22%20height%3D%2288%22%20aria-hidden%3D%22true%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2217%22%20fill%3D%22%23040d15%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%2376fff4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%223.6%22%3E%3Cellipse%20cx%3D%2232%22%20cy%3D%2232%22%20rx%3D%2224%22%20ry%3D%2210%22%20transform%3D%22rotate(-38%2032%2032)%22%2F%3E%3Cellipse%20cx%3D%2232%22%20cy%3D%2232%22%20rx%3D%2224%22%20ry%3D%2210%22%20transform%3D%22rotate(38%2032%2032)%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%222%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E")}
+#status{top:19px;bottom:auto;left:18px;color:#c3fcff;letter-spacing:.03em;padding:10px 14px;border-radius:26px;border:1px solid #75ffff38;background:#03161ed9;pointer-events:none;max-width:calc(100% - 405px)}
+#ui-container button{min-height:42px;border-radius:13px}
+#ui-container label,#ui-container p{color:#b3c8ca;font-size:13px;line-height:1.5}
+#density,#camera-toggle{width:100%;accent-color:#74f7fa}#camera-toggle{margin-top:14px;color:#021214;background:#84f8ee;font-weight:650}
+.control-group:last-child{margin:0}
+@media(max-width:760px){
+#ui-container{top:auto;bottom:8px;left:8px;right:8px;width:auto;max-height:42dvh;padding:15px}
+#status{max-width:calc(100vw - 68px);top:8px}
+#ui-container h1{font-size:17px;margin-bottom:8px}
+.btn-grid{grid-template-columns:repeat(3,1fr);gap:6px}
+.control-group{margin-bottom:8px}.control-group:nth-child(3){float:right;width:27%}#density{width:64%}
+#ui-container label{margin:0}#camera-toggle{margin-top:6px}#video-element{width:84px;height:64px;bottom:auto;top:77px;left:12px}
+}
+</style></head>
 
 <body>
-
-    <div class="loading-overlay" id="loading-overlay">
-        <div class="spinner"></div>
-        <div id="loading-text">Initializing 3D Engine & AI...</div>
-    </div>
+  <div id="brand-intro" role="status"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="88" height="88" aria-hidden="true"><rect width="64" height="64" rx="17" fill="#040d15"/><g fill="none" stroke="#76fff4" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.6"><ellipse cx="32" cy="32" rx="24" ry="10" transform="rotate(-38 32 32)"/><ellipse cx="32" cy="32" rx="24" ry="10" transform="rotate(38 32 32)"/><circle cx="32" cy="32" r="2"/></g></svg><strong>Particle Shaper</strong><span>Forming the first sphere</span><i></i></div>
 
     <div id="canvas-container"></div>
 
     <!-- Hidden video for MediaPipe -->
     <video id="video-element" playsinline></video>
-    <div id="status">Waiting for camera...</div>
+    <div id="status" role="status">Drag to sculpt · Camera off</div>
 
     <div id="ui-container">
         <h1>Particle Shaper</h1>
@@ -196,32 +233,23 @@
 
         <div class="control-group">
             <label>Particle Color</label>
-            <input type="color" id="color-picker" value="#00f3ff">
+            <input type="color" id="color-picker" aria-label="Particle colour" value="#00f3ff">
         </div>
 
         <div class="control-group">
-            <label>Instructions</label>
-            <div style="font-size: 0.8rem; color: #888; line-height: 1.4;">
-                Show your hand to the camera.<br>
-                • Open Hand: Expand Particles<br>
-                • Closed Fist: Contract Particles
-            </div>
+            <label for="density">Compression</label>
+            <input id="density" type="range" min="0" max="100" value="70">
+            <button id="camera-toggle">Enable camera</button>
+            <p>Drag to rotate and compress. With camera on, close your fist to contract.</p>
         </div>
     </div>
 
     <!-- Libraries -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/control_utils/control_utils.js"
-        crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js"
-        crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
-
     <script>
         // --- Configuration ---
         const PARTICLE_COUNT = 15000;
-        const PARTICLE_SIZE = 0.05;
+        const PARTICLE_SIZE = 0.035;
         const TRANSITION_SPEED = 0.05;
 
         // --- State ---
@@ -232,7 +260,7 @@
         let material;
         let scene, camera, renderer;
         let time = 0;
-        let handTension = 0; // 0 = relaxed, 1 = tense/closed
+        let handTension = .7; // 0 = relaxed, 1 = tense/closed
         let targetScale = 1;
         let currentScale = 1;
 
@@ -245,11 +273,11 @@
             scene.fog = new THREE.FogExp2(0x050505, 0.02);
 
             camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
-            camera.position.z = 5;
+            camera.position.z = 6;
 
             renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
             renderer.setSize(window.innerWidth, window.innerHeight);
-            renderer.setPixelRatio(window.devicePixelRatio);
+            renderer.setPixelRatio(Math.min(2,window.devicePixelRatio));
             container.appendChild(renderer.domElement);
 
             // Particles Setup
@@ -267,7 +295,16 @@
             geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
 
             // Create a soft glow texture for particles
-            const sprite = new THREE.TextureLoader().load('https://threejs.org/examples/textures/sprites/disc.png');
+            const disk = document.createElement("canvas");
+            disk.width = disk.height = 32;
+            const ctx = disk.getContext("2d");
+            const glow = ctx.createRadialGradient(16,16,0,16,16,16);
+            glow.addColorStop(0,"white");
+            glow.addColorStop(.42,"#ffffff88");
+            glow.addColorStop(1,"#ffffff00");
+            ctx.fillStyle = glow;
+            ctx.fillRect(0,0,32,32);
+            const sprite = new THREE.CanvasTexture(disk);
 
             material = new THREE.PointsMaterial({
                 color: 0x00f3ff,
@@ -293,7 +330,7 @@
             animate();
 
             // Start Hand Tracking
-            setupMediaPipe();
+            setupInput();
         }
 
         function setupUI() {
@@ -492,7 +529,7 @@
         // --- Animation & Rendering ---
         function animate() {
             requestAnimationFrame(animate);
-            time += 0.01;
+            if(!reduce.matches) time += 0.01;
 
             // 1. Update Particle Positions (Morphing)
             const positions = particles.geometry.attributes.position.array;
@@ -539,8 +576,9 @@
             particles.geometry.attributes.position.needsUpdate = true;
 
             // 2. Apply Global Rotation & Scale
-            particles.rotation.y = time * 0.1;
-            particles.scale.setScalar(currentScale);
+            particles.rotation.y = time * 0.1 + turn;
+            particles.position.set(innerWidth <= 760 ? 0 : -1.4, innerWidth <= 760 ? 2 : 0, 0);
+            particles.scale.setScalar(currentScale * (innerWidth<=760 ? Math.min(.47,innerWidth/innerHeight*.9):.8));
 
             renderer.render(scene, camera);
         }
@@ -552,46 +590,83 @@
         }
 
         // --- MediaPipe Hand Tracking ---
-        function setupMediaPipe() {
-            const videoElement = document.getElementById('video-element');
-            const statusElement = document.getElementById('status');
-            const loadingOverlay = document.getElementById('loading-overlay');
-
-            const hands = new Hands({
-                locateFile: (file) => {
-                    return `https://cdn.jsdelivr.net/npm/@mediapipe/hands/${file}`;
+        const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+        let turn = 0;
+        function setupInput() {
+            const canvas = renderer.domElement;
+            const slider = document.querySelector('#density');
+            const button = document.querySelector('#camera-toggle');
+            const status = document.querySelector('#status');
+            const video = document.querySelector('video');
+            let generation = 0, stream, hands, active = false, timer;
+            const adjust = () => {handTension = Number(slider.value)/100};
+            slider.oninput = adjust;
+            function stop(reason = 'Drag to sculpt · Camera off') {
+                generation++;
+                clearTimeout(timer);
+                active = false;
+                stream?.getTracks().forEach(track=>track.stop());
+                video.srcObject = null;
+                video.style.display = 'none';
+                hands?.close()?.catch(()=>{});
+                hands = null;
+                status.textContent = reason;
+                button.textContent = reason.startsWith('Drag')?'Enable camera':'Retry camera';
+                adjust();
+            }
+            canvas.onpointerdown = e => canvas.setPointerCapture(e.pointerId);
+            canvas.onpointermove = e => {
+                if(!canvas.hasPointerCapture(e.pointerId)) return;
+                turn = e.clientX / innerWidth * 6.28;
+                if(!active){
+                    slider.value = 100 * e.clientY / (innerHeight * (innerWidth<=760?.55:1));
+                    adjust();
                 }
-            });
-
-            hands.setOptions({
-                maxNumHands: 2,
-                modelComplexity: 1,
-                minDetectionConfidence: 0.5,
-                minTrackingConfidence: 0.5
-            });
-
-            hands.onResults(onHandsResults);
-
-            const cameraUtils = new Camera(videoElement, {
-                onFrame: async () => {
-                    await hands.send({ image: videoElement });
-                },
-                width: 640,
-                height: 480
-            });
-
-            cameraUtils.start()
-                .then(() => {
-                    statusElement.innerText = "Camera active. Tracking hands...";
-                    loadingOverlay.style.opacity = 0;
-                    setTimeout(() => loadingOverlay.style.display = 'none', 500);
-                    videoElement.style.display = 'block';
-                })
-                .catch(err => {
-                    console.error(err);
-                    statusElement.innerText = "Camera failed: " + err.message;
-                    loadingOverlay.innerHTML = "<div style='color:red'>Camera Access Denied or Error</div>";
-                });
+            };
+            button.onclick = async () => {
+                if(active) return stop();
+                active = true;
+                const id = ++generation;
+                button.textContent = 'Cancel camera';
+                status.textContent = 'Waiting for camera permission…';
+                const failed = () => { if(id===generation) stop('Camera unavailable · Drag to play') };
+                timer = setTimeout(failed, 25000);
+                try {
+                    const media = await navigator.mediaDevices.getUserMedia({video:{width:640,height:480},audio:false});
+                    if(id!==generation) return media.getTracks().forEach(track=>track.stop());
+                    stream = media;
+                    stream.getVideoTracks()[0].onended = failed;
+                    video.srcObject = stream;
+                    video.muted = true;
+                    await video.play();
+                    if(id!==generation) return;
+                    video.style.display = 'block';
+                    status.textContent = 'Starting hand tracking…';
+                    const base = 'https://cdn.jsdelivr.net/npm/@mediapipe/hands/';
+                    if(!window.Hands) await new Promise((resolve,reject)=>{
+                        const tag = document.createElement('script');
+                        tag.src = base+'hands.js';
+                        tag.onload = resolve;
+                        tag.onerror = reject;
+                        document.head.append(tag);
+                    });
+                    if(id!==generation) return;
+                    hands = new Hands({locateFile:file=>base+file});
+                    hands.setOptions({maxNumHands:1,modelComplexity:1,minDetectionConfidence:.5,minTrackingConfidence:.5});
+                    hands.onResults(result=>{if(id===generation)onHandsResults(result)});
+                    button.textContent = 'Turn off camera';
+                    async function frame(){
+                        if(id!==generation) return;
+                        try{
+                            await hands.send({image:video});
+                            if(id===generation){clearTimeout(timer); requestAnimationFrame(frame)}
+                        }catch{failed()}
+                    }
+                    frame();
+                }catch{failed()}
+            };
+            window.addEventListener('pagehide',()=>stop());
+            document.addEventListener('visibilitychange',()=>{if(document.hidden && active)stop()});
         }
 
         function onHandsResults(results) {
@@ -629,16 +704,20 @@
                 // Smooth update
                 handTension += (t - handTension) * 0.2;
 
-                document.getElementById('status').innerText = `Hand Detected. Tension: ${handTension.toFixed(2)}`;
+                const indicator = document.getElementById('status');
+                if(indicator.textContent !== 'Tracking · Camera on') indicator.textContent = 'Tracking · Camera on';
             } else {
                 // No hand, relax tension
                 handTension += (0 - handTension) * 0.1;
-                document.getElementById('status').innerText = "No hand detected. Idle.";
+                document.getElementById('status').innerText = "Camera on · Show your hand";
             }
         }
 
         // Start
-        init();
+        try { init(); } catch {
+            document.querySelector('#brand-intro span').textContent = '3D unavailable. Enable WebGL and reload.';
+            document.querySelector('#brand-intro').style.animation='none';
+        }
 
     </script>
 </body>
